@@ -1,0 +1,113 @@
+Этап 5. Протокол выполненных проверок
+Дата 13 декабря 2026 года
+Стенд PostgreSQL 18.4, pgJDBC 42.7.11, JDK 21
+Сборка javac --release 11 -Xlint:all -Werror
+Тесты выполнены в изолированных схемах локальной базы PracticaShop.
+
+Модульные и интеграционные проверки
+PASS purchase_and_replay
+PASS reordered_replay
+PASS key_conflict
+PASS permanent_repeat
+PASS consumable_repeat
+PASS price_changed_no_effect
+PASS insufficient_funds
+PASS exact_balance
+PASS round_half_up
+PASS zero_price
+PASS invalid_quantity
+PASS duplicate_offer
+PASS permanent_quantity
+PASS age_restriction
+PASS region_restriction
+PASS end_exclusive
+PASS transaction_rollback_after_writes
+PASS duplicate_item
+PASS concurrent_replay
+Passed: 19
+Server: 18.4, JDBC 42.7.11
+PASS mixed_cart_and_persistent_replay
+PASS key_conflict
+PASS current_price_recalculated
+PASS age_region_inactive_and_expired
+PASS repeat_consumable_and_reject_repeat_permanent
+PASS reject_insufficient_funds
+PASS exact_funds
+PASS concurrent_idempotent_key
+PASS concurrent_wallet_spending
+PASS concurrent_permanent_item
+PASS rollback_after_partial_inventory
+PASS rollback_on_deferred_commit_failure
+PASS database_rejects_mismatched_offer_item
+PASS database_rejects_mismatched_inventory_quantity
+PASS database_rejects_duplicate_permanent_item
+PASS database_rejects_incorrect_total_and_mutation
+PASS database_rejects_noncanonical_order_body
+PostgreSQL checks passed: 17
+
+Приёмка установки, переноса и консольного приложения
+PASS psql installer created 9 tables
+PASS legacy reproduced acceptance of incomplete orders, mismatched offer/quantity and duplicate permanent ownership
+PASS invalid import rejected and rolled back
+PASS import preserved balances, ids, timestamps and consistent history
+PASS CLI replayed legacy order and committed one new order across separate JVM launches
+order_id=42 total=510 COIN
+offer_id=1 quantity=1 unit_price=270 line_total=270
+offer_id=2 quantity=3 unit_price=80 line_total=240
+balance=490 inconsistent_orders=0
+
+Ручная проверка 13 декабря 2026 года. DBeaver 26.0.5, PracticaShop, practice_stage5.
+PASS Повтор покупки. Два запуска Java вернули order_id=1 и сумму 510 COIN.
+PASS Сводка в DBeaver. Остаток 490 COIN, 1 заказ, 2 строки, 2 выдачи, 1 списание, 1 событие аудита.
+PASS Детализация в DBeaver. SWORD заказан и выдан в количестве 1, POTION — в количестве 3, списание −510 COIN.
+PASS Отрицательный баланс отклонён. SQLSTATE 23514, ограничение wallet_balance_check.
+PASS После отказа. Остаток 490 COIN, inconsistent_orders=0.
+
+Повторный запуск Java из архива, 13 декабря 2026 года.
+Команда .\run.ps1 test. Код завершения 0.
+19 модульных и 17 интеграционных проверок пройдены.
+
+Проверка из версии для репозитория, 14 декабря 2026 года.
+Команда: .\run.ps1 test
+
+PASS purchase_and_replay
+PASS reordered_replay
+PASS key_conflict
+PASS permanent_repeat
+PASS consumable_repeat
+PASS price_changed_no_effect
+PASS insufficient_funds
+PASS exact_balance
+PASS round_half_up
+PASS zero_price
+PASS invalid_quantity
+PASS duplicate_offer
+PASS permanent_quantity
+PASS age_restriction
+PASS region_restriction
+PASS end_exclusive
+PASS transaction_rollback_after_writes
+PASS duplicate_item
+PASS concurrent_replay
+Passed: 19
+Server: 18.4, JDBC 42.7.11
+PASS mixed_cart_and_persistent_replay
+PASS key_conflict
+PASS current_price_recalculated
+PASS age_region_inactive_and_expired
+PASS repeat_consumable_and_reject_repeat_permanent
+PASS reject_insufficient_funds
+PASS exact_funds
+PASS concurrent_idempotent_key
+PASS concurrent_wallet_spending
+PASS concurrent_permanent_item
+PASS rollback_after_partial_inventory
+PASS rollback_on_deferred_commit_failure
+PASS database_rejects_mismatched_offer_item
+PASS database_rejects_mismatched_inventory_quantity
+PASS database_rejects_duplicate_permanent_item
+PASS database_rejects_incorrect_total_and_mutation
+PASS database_rejects_noncanonical_order_body
+PostgreSQL checks passed: 17
+
+Exit code: 0
